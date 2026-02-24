@@ -1,0 +1,143 @@
+:root {
+    /* Paleta de Colores Ajustada */
+    --mostaza: #f9a825;       /* Amarillo mostaza (más oscuro para leerse bien) */
+    --azul-marino: #1565c0;   /* Azul fuerte */
+    --verde: #2e7d32;
+    --granate: #880e4f;       /* Granate oscuro */
+    --naranja: #ef6c00;       /* Naranja medio */
+    --turquesa: #00838f;      /* Turquesa medio */
+    --morado: #6a1b9a;
+    --rojo: #c62828;
+    --rosa: #ad1457;          /* Rosa oscuro para que se lea */
+    --granate-claro: #c2185b; /* Tirando a frambuesa/granate claro */
+    --amarillo: #fbc02d;      /* Amarillo estándar */
+    --marron: #4e342e;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header { text-align: center; margin-bottom: 25px; }
+h1 { color: #222; margin: 0; font-size: 1.6rem; }
+.subtitulo { color: #555; margin-top: 5px; font-size: 0.95rem; }
+
+.container { width: 100%; max-width: 800px; }
+.grid-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* --- ESTRUCTURA 3D --- */
+.tarjeta {
+    background-color: transparent;
+    width: 100%;
+    height: 260px; /* Un poco más altas para textos largos */
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.tarjeta-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.tarjeta.girada .tarjeta-inner {
+    transform: rotateY(180deg);
+}
+
+.tarjeta-frente, .tarjeta-dorso {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+/* ESTILOS DEL FRENTE (Marco de color + Texto de color) */
+.tarjeta-frente {
+    background-color: #fff;
+    border: 4px solid; 
+    /* El color del texto se define abajo con las clases .texto-xxx */
+}
+
+/* ESTILOS DEL DORSO (Fondo de color + Texto Blanco) */
+.tarjeta-dorso {
+    transform: rotateY(180deg);
+    color: #fff; 
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* --- CLASES DE COLOR PARA EL DORSO (FONDO) --- */
+.bg-mostaza { background-color: var(--mostaza); color: #fff; }
+.bg-azul-marino { background-color: var(--azul-marino); }
+.bg-verde { background-color: var(--verde); }
+.bg-granate { background-color: var(--granate); }
+.bg-naranja { background-color: var(--naranja); }
+.bg-turquesa { background-color: var(--turquesa); }
+.bg-morado { background-color: var(--morado); }
+.bg-rojo { background-color: var(--rojo); }
+.bg-rosa { background-color: var(--rosa); }
+.bg-granate-claro { background-color: var(--granate-claro); }
+.bg-amarillo { background-color: var(--amarillo); color: #333; /* Texto oscuro en amarillo */ }
+.bg-marron { background-color: var(--marron); }
+
+/* --- CLASES DE COLOR PARA EL FRENTE (BORDE Y TEXTO) --- */
+.borde-mostaza { border-color: var(--mostaza); }
+.texto-mostaza { color: var(--mostaza); }
+
+.borde-azul-marino { border-color: var(--azul-marino); }
+.texto-azul-marino { color: var(--azul-marino); }
+
+.borde-verde { border-color: var(--verde); }
+.texto-verde { color: var(--verde); }
+
+.borde-granate { border-color: var(--granate); }
+.texto-granate { color: var(--granate); }
+
+.borde-naranja { border-color: var(--naranja); }
+.texto-naranja { color: var(--naranja); }
+
+.borde-turquesa { border-color: var(--turquesa); }
+.texto-turquesa { color: var(--turquesa); }
+
+.borde-morado { border-color: var(--morado); }
+.texto-morado { color: var(--morado); }
+
+.borde-rojo { border-color: var(--rojo); }
+.texto-rojo { color: var(--rojo); }
+
+.borde-rosa { border-color: var(--rosa); }
+.texto-rosa { color: var(--rosa); }
+
+.borde-granate-claro { border-color: var(--granate-claro); }
+.texto-granate-claro { color: var(--granate-claro); }
+
+.borde-amarillo { border-color: var(--amarillo); }
+.texto-amarillo { color: #f9a825; /* Un poco más oscuro para que se lea sobre blanco */ }
+
+.borde-marron { border-color: var(--marron); }
+.texto-marron { color: var(--marron); }
+
